@@ -18,6 +18,7 @@ createServer(async (req, res) => {
   if (title === "refused") return send(403, {});
   if (title === "no merge commit" && n < 3) return send(200, { state: "done", reason: "no_merge_commit" });
   if (n < (title === "slow" ? 12 : 3)) return send(200, { state: "running" });
+  if (["limit", "paused"].includes(title)) return send(200, { state: "done", reason: title });
   if (title === "unknown") return send(200, { state: "done", result: "sideways", percent: 4 });
   const result = ["better", "same", "worse"].includes(title) ? title : "same";
   send(200, { state: "done", result, percent: result === "same" ? 0 : 4, url: "https://agents.withgauge.com/neon/runs/abc123" });
